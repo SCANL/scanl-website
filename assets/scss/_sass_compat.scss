@@ -1,0 +1,35 @@
+// Legacy Sass functions used by the theme's bundled Bootstrap 4, which current Dart Sass no
+// longer provides globally. Without these, calls such as `darken(...)` are either
+// errors or are silently written to the CSS as-is. Imported first by `main.scss`.
+@use "sass:color";
+@use "sass:math";
+
+@function abs($number) {
+  @return math.abs($number);
+}
+
+@function red($color) {
+  @return color.channel($color, "red", $space: rgb);
+}
+
+@function green($color) {
+  @return color.channel($color, "green", $space: rgb);
+}
+
+@function blue($color) {
+  @return color.channel($color, "blue", $space: rgb);
+}
+
+// Like the originals, keep the resulting lightness within 0-100%.
+@function lighten($color, $amount) {
+  $lightness: color.channel($color, "lightness", $space: hsl) + $amount;
+  @return color.change($color, $lightness: math.clamp(0%, $lightness, 100%), $space: hsl);
+}
+
+@function darken($color, $amount) {
+  @return lighten($color, -$amount);
+}
+
+@function fade-in($color, $amount) {
+  @return color.adjust($color, $alpha: $amount);
+}

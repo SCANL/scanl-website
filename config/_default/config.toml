@@ -65,7 +65,8 @@ disableAliases = true  # Disable aliases when `redirects` is added to the `outpu
 
 [imaging]
   resampleFilter = "lanczos"
-  quality = 75
+  jpeg.quality = 75
+  webp.quality = 75
   anchor = "smart"  # Anchor for cropping. Options include Smart and Center.
 
 # Taxonomies.
